@@ -51,6 +51,3 @@ Kuvan poistaminen tai järjestyksen muuttaminen onnistuu myös pyytämällä Cla
 - **Galleria:** liukuu alhaalta sumean taustan päälle. Vasemman yläkulman hampurilaisvalikosta valitaan All, Tattoos tai Drawings. Ylöspäin rullaus gallerian yläreunassa palaa etusivulle.
 - **Kuvanäkymä:** kuvaa napauttamalla aukeaa Instagram-tyylinen syöte, jossa voi tykätä tuplanapautuksella.
 
-## Reel-sivu
-
-Aiempi video-sivu on osoitteessa `/reel/`.
