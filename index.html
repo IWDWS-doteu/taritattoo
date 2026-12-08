@@ -28,15 +28,15 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 .enter,.secret{z-index:3;}
 #view-landing{overflow:hidden;touch-action:none;color:#fff;z-index:1;}
 #view-landing .mark,#view-landing .contact-link,#view-landing .enter{text-shadow:0 1px 14px rgba(0,0,0,.55);}
-.sky{position:fixed;inset:-40px;z-index:0;pointer-events:none;overflow:hidden;background:#14110f;transition:filter 1.4s cubic-bezier(.22,1,.36,1);}
+.sky{position:fixed;inset:-40px;z-index:0;pointer-events:none;overflow:hidden;background:#14110f;transition:filter .6s ease;}
 .sky.dim{filter:blur(14px) brightness(.75);}
 /* gallery floats over the blurred photo background */
 #view-gallery{position:relative;z-index:1;color:#f7f4ef;}
-#view-gallery.active{animation:slideup 1.3s cubic-bezier(.22,1,.36,1) both;}
+#view-gallery.active{animation:slideup .55s cubic-bezier(.22,1,.36,1) both;}
 #view-gallery.leaving{animation:slidedown .85s cubic-bezier(.55,0,.75,.2) both;}
 @keyframes slidedown{from{opacity:1;transform:none}to{opacity:0;transform:translateY(34vh)}}
-@keyframes slideup{from{opacity:0;transform:translateY(34vh)}to{opacity:1;transform:none}}
-#view-gallery .topbar{background:linear-gradient(to bottom,rgba(16,13,11,.55) 60%,rgba(16,13,11,0));}
+@keyframes slideup{from{opacity:0;transform:translateY(14vh)}to{opacity:1;transform:none}}
+#view-gallery .topbar{position:relative;background:none;border:0;padding-top:max(20px,env(safe-area-inset-top));}
 #view-gallery .brand,#view-gallery .nav{color:rgba(247,244,239,.86);}
 #view-gallery .nav:hover{color:#fff;}
 #view-gallery .handle{color:#f7f4ef;}
@@ -82,7 +82,7 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 /* profile grid */
 .grid{max-width:935px;margin:0 auto;padding:10px 0 120px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
 @media(min-width:700px){.grid{gap:14px;padding:22px 22px 120px;}}
-.cell{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;background:#e7e1d6;opacity:0;animation:rise .7s ease forwards;}
+.cell{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;background:#e7e1d6;}
 .cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1),filter .5s;}
 .cell:hover img{transform:scale(1.035);}
 .cell::after{content:'';position:absolute;inset:0;background:rgba(22,20,18,0);transition:background .4s;}
@@ -92,14 +92,14 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 .empty button{display:block;margin:14px auto 0;text-decoration:underline;color:var(--ink);}
 
 /* feed (instagram-style vertical scroll) */
-.feed{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;}
+.feed{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;z-index:50;background:var(--bg);display:none;flex-direction:column;}
 .feed.active{display:flex;animation:fi2 .35s ease;}
 @keyframes fi2{from{opacity:0}to{opacity:1}}
-.feed-top{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);background:var(--bg);}
+.feed-top{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 18px 4px;max-width:560px;margin:0 auto;}
 .feed-title{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);}
 .back{font-size:22px;font-family:'EB Garamond',serif;line-height:1;padding:4px 10px 4px 0;}
-.feed-scroll{flex:1;overflow-y:auto;scroll-snap-type:y proximity;-webkit-overflow-scrolling:touch;}
-.post{max-width:560px;margin:0 auto;padding:22px 0 8px;scroll-snap-align:start;}
+.feed-scroll{flex:1;position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom);}
+.post{max-width:560px;margin:0 auto;padding:22px 0 8px;}
 .post-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 10px;}
 .post-name{font-family:'EB Garamond',serif;font-style:italic;font-size:15px;}
 .post-cat{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
@@ -116,30 +116,40 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);font-size:11px;letter-spacing:.06em;padding:10px 18px;opacity:0;pointer-events:none;transition:.3s;z-index:90;}
 .toast.show{opacity:1;transform:translateX(-50%);}
+
+/* unified single page */
+html{scroll-behavior:smooth;}
+#hero{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;z-index:1;}
+#hero .mark,#hero .contact-link,#hero .enter{text-shadow:0 1px 14px rgba(0,0,0,.55);}
+.enter{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));}
+#work{position:relative;z-index:1;color:#f7f4ef;}
+.work-head{max-width:935px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 22px 8px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:14px;}
+.tabs{display:flex;gap:22px;flex-wrap:wrap;}
+.work-head .nav{color:rgba(247,244,239,.86);}
+.grid{padding-top:14px;}
+.cell{background:rgba(247,244,239,.06);}
+.empty{color:rgba(247,244,239,.7);}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <div class="sky" id="sky" aria-hidden="true"></div>
-<div id="view-landing" class="view active">
+<main>
+<section id="hero">
   <div class="landing-inner">
     <div class="mark">taritattoo7</div>
     <a href="#" class="contact-link" onclick="contact(event)">contact here</a>
   </div>
-  <a href="#" class="enter" onclick="go('gallery',event)">view work</a>
-</div>
-
-<div id="view-gallery" class="view">
-  <div class="topbar">
-    <div class="left"><button class="burger" id="burger" aria-label="menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><a href="#" class="brand" onclick="go('landing',event)">taritattoo7</a>
-      <nav class="menu" id="menu"></nav></div>
-    <div class="right"><a href="#" class="nav" onclick="contact(event)">contact</a></div>
-  </div>
+  <a href="#work" class="enter" onclick="scrollWork(event)">view work</a>
+</section>
+<section id="work">
+  <div class="work-head"><nav class="tabs" id="tabs"></nav><a href="#" class="nav" onclick="contact(event)">contact</a></div>
   <div class="grid" id="grid"></div>
-</div>
+</section>
+</main>
 
 <div id="feed" class="feed">
-  <div class="feed-top"><button class="back" onclick="closeFeed()" aria-label="back">←</button><div class="feed-title" id="feed-title">work</div><div style="width:32px"></div></div>
   <div class="feed-scroll" id="feed-scroll"></div>
 </div>
 
@@ -160,22 +170,17 @@ function all(){const m={};SEED.forEach(s=>m[s.id]=s);meta.uploads.forEach(u=>m[u
   return meta.order.filter(id=>m[id]&&!meta.deleted.includes(id)).map(id=>({...m[id],category:meta.cats[id]||m[id].category}));}
 function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-function go(v,e){if(e)e.preventDefault();document.body.dataset.view=v;const sk=document.getElementById('sky');if(sk)sk.classList.toggle('dim',v==='gallery');document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-  document.getElementById('view-'+v).classList.add('active');window.scrollTo(0,0);
-  if(v==='gallery')renderGrid();else menu(false);}
 function contact(e){e.preventDefault();window.open(INSTAGRAM_URL,'_blank');}
 
 function renderGrid(){
   const items=all(), cats=['All',...CATS.filter(c=>items.some(i=>i.category===c))];
   if(!cats.includes(filter))filter='All';
-  document.getElementById('menu').innerHTML=cats.map(c=>`<button class="mi ${c===filter?'active':''}" onclick="setF('${c}')">${c}</button>`).join('');
+  document.getElementById('tabs').innerHTML=cats.map(c=>`<button class="mi ${c===filter?'active':''}" onclick="setF('${c}')">${c}</button>`).join('');
   const list=filter==='All'?items:items.filter(i=>i.category===filter);
-  document.getElementById('grid').innerHTML=list.length?list.map((w,i)=>`<div class="cell" style="animation-delay:${Math.min(i,12)*.04}s" onclick="openFeed('${w.id}')"><img src="${w.src}" alt="${esc(w.title)}"></div>`).join(''):`<div class="empty">nothing here yet</div>`;
+  document.getElementById('grid').innerHTML=list.length?list.map((w,i)=>`<div class="cell" onclick="openFeed('${w.id}')"><img src="${w.src}" alt="${esc(w.title)}" decoding="async"></div>`).join(''):`<div class="empty">nothing here yet</div>`;
 }
 function setF(c){filter=c;menu(false);renderGrid();}
-function menu(open){const m=document.getElementById('menu'),b=document.getElementById('burger');m.classList.toggle('open',open);b.classList.toggle('open',open);b.setAttribute('aria-expanded',open);}
-document.getElementById('burger').addEventListener('click',e=>{e.stopPropagation();menu(!document.getElementById('menu').classList.contains('open'));});
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false);});
+function menu(){}
 
 const HEART='<svg viewBox="0 0 24 24" fill="#f7f4ef" stroke="none"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.6 1.1 4.6 2.6l1 1.4 1-1.4c1-1.5 2.6-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 const LIKE='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.3-9-8.6C1.600 8.700 3.300 5 6.700 5c1.900 0 3.400 1 4.300 2.400l1 1.300 1-1.300C13.900 6 15.400 5 17.300 5c3.400 0 5.100 3.700 3.700 6.900-2 4.300-9 8.600-9 8.600z"/></svg>';
@@ -183,7 +188,7 @@ function openFeed(id){
   const items=all();feedList=filter==='All'?items:items.filter(i=>i.category===filter);
   const sc=document.getElementById('feed-scroll');
   let likes={};try{likes=JSON.parse(localStorage.getItem('archive_likes')||'{}');}catch(e){}
-  sc.innerHTML=feedList.map(w=>`<div class="post" id="p-${w.id}">
+  sc.innerHTML='<div class="feed-top"><button class="back" onclick="closeFeed()" aria-label="back">←</button><div class="feed-title" id="feed-title">work</div><div style="width:32px"></div></div>'+feedList.map(w=>`<div class="post" id="p-${w.id}">
     <div class="post-head"><span class="post-name">${esc(w.title)}</span><span class="post-cat">${esc(w.category)}</span></div>
     <div class="post-img" data-id="${w.id}"><img src="${w.src}" alt="${esc(w.title)}" draggable="false"><div class="heart">${HEART}</div></div>
     <div class="post-bar"><button class="like ${likes[w.id]?'on':''}" data-id="${w.id}" aria-label="like">${LIKE}</button><span class="post-hint">double tap</span></div></div>`).join('')+'<div class="post-end"></div>';
@@ -205,11 +210,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFeed();menu(fa
 
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
 
-load();
+load();renderGrid();
 
 /* landing: twinkling photos + scroll to open the gallery */
 (function(){
-  const sky=document.getElementById('sky'),land=document.getElementById('view-landing'),inner=land.querySelector('.landing-inner');
+  const sky=document.getElementById('sky'),land=document.getElementById('hero'),inner=land.querySelector('.landing-inner');
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last=-1,timer=null,cur=null;
   const HOLD=7000,FADE=2800;
@@ -229,33 +234,13 @@ load();
   }
   show();
 
-  let lock=false,ty=null;
-  function open(){if(lock||!land.classList.contains('active'))return;lock=true;go('gallery');setTimeout(()=>lock=false,1300);}
-  window.addEventListener('wheel',e=>{if(land.classList.contains('active')&&e.deltaY>8)open();},{passive:true});
-  land.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
-  land.addEventListener('touchmove',e=>{if(ty!==null&&ty-e.touches[0].clientY>40){ty=null;open();}},{passive:true});
-  land.addEventListener('touchend',()=>{ty=null;});
-  document.addEventListener('keydown',e=>{if(!land.classList.contains('active'))return;
-    if(['ArrowDown','PageDown',' ','Spacebar'].includes(e.key)){e.preventDefault();open();}});
-
-  /* gallery: scrolling up at the very top returns to the landing page */
-  const gal=document.getElementById('view-gallery'),feed=document.getElementById('feed');
-  let topSince=0,gy=null;
-  const galOpen=()=>gal.classList.contains('active')&&!feed.classList.contains('active')&&!gal.classList.contains('leaving');
-  const atTop=()=>window.scrollY<=0&&topSince&&performance.now()-topSince>350;
-  window.addEventListener('scroll',()=>{if(window.scrollY<=0){if(!topSince)topSince=performance.now();}else topSince=0;},{passive:true});
-  const _go=go;go=function(v,e){_go(v,e);if(v==='gallery'){topSince=performance.now();gal.classList.remove('leaving');}};
-  function back(){if(lock||!galOpen())return;lock=true;
-    document.getElementById('sky').classList.remove('dim');
-    if(reduce){go('landing');setTimeout(()=>lock=false,600);return;}
-    gal.classList.add('leaving');
-    setTimeout(()=>{gal.classList.remove('leaving');go('landing');setTimeout(()=>lock=false,700);},850);}
-  window.addEventListener('wheel',e=>{if(galOpen()&&e.deltaY<-8&&atTop())back();},{passive:true});
-  gal.addEventListener('touchstart',e=>{gy=atTop()?e.touches[0].clientY:null;},{passive:true});
-  gal.addEventListener('touchmove',e=>{if(gy!==null&&e.touches[0].clientY-gy>70){gy=null;back();}},{passive:true});
-  gal.addEventListener('touchend',()=>{gy=null;});
-  document.addEventListener('keydown',e=>{if(galOpen()&&window.scrollY<=0&&(e.key==='ArrowUp'||e.key==='PageUp')){e.preventDefault();back();}});
+  const hero=document.getElementById('hero');
+  function onScroll(){sky.classList.toggle('dim',window.scrollY>hero.offsetHeight*0.45);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
+function scrollWork(e){e.preventDefault();document.getElementById('work').scrollIntoView({behavior:'smooth'});}
 </script>
 </body>
 </html>
+
+</body></html>
