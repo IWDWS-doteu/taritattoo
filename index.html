@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 .enter,.secret{z-index:3;}
 #view-landing{overflow:hidden;touch-action:none;color:#fff;z-index:1;}
 #view-landing .mark,#view-landing .contact-link,#view-landing .enter{text-shadow:0 1px 14px rgba(0,0,0,.55);}
-.sky{position:fixed;inset:-40px;z-index:0;pointer-events:none;overflow:hidden;background:#14110f;transition:filter .6s ease;}
+.sky{position:fixed;top:-40px;left:-40px;right:-40px;height:calc(100vh + 80px);height:calc(100lvh + 80px);transform:translateZ(0);will-change:filter;z-index:0;pointer-events:none;overflow:hidden;background:#14110f;transition:filter .6s ease;}
 .sky.dim{filter:blur(14px) brightness(.75);}
 /* gallery floats over the blurred photo background */
 #view-gallery{position:relative;z-index:1;color:#f7f4ef;}
@@ -119,7 +119,7 @@ a{color:inherit;text-decoration:none;} button{font-family:inherit;background:non
 
 /* unified single page */
 html{scroll-behavior:smooth;}
-#hero{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;z-index:1;}
+#hero{height:100vh;height:100svh;display:flex;align-items:center;justify-content:center;position:relative;color:#fff;z-index:1;}
 #hero .mark,#hero .contact-link,#hero .enter{text-shadow:0 1px 14px rgba(0,0,0,.55);}
 .enter{position:absolute;bottom:max(34px,env(safe-area-inset-bottom));}
 #work{position:relative;z-index:1;color:#f7f4ef;}
