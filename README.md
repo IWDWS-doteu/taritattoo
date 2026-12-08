@@ -1,6 +1,6 @@
 # taritattoo7 – portfoliosivu
 
-Koko sivusto on yksi tiedosto: `index.html`. Kaikki 57 kuvaa, tyylit ja toiminnot ovat sen sisällä, joten muita tiedostoja ei tarvita.
+Koko sivusto on yksi tiedosto: `index.html`. Kaikki 61 kuvaa, tyylit ja toiminnot ovat sen sisällä, joten muita tiedostoja ei tarvita.
 
 ## Sisältö
 
