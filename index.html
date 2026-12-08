@@ -130,6 +130,18 @@ html{scroll-behavior:smooth;}
 .cell{background:rgba(247,244,239,.06);}
 .empty{color:rgba(247,244,239,.7);}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* lightbox: enlarged photo over the blurred page */
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,8,7,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s;cursor:zoom-out;}
+.lb.active{opacity:1;visibility:visible;transition:opacity .35s ease;}
+.lb img{max-width:94vw;max-height:84vh;max-height:84dvh;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:scale(.96);transition:transform .45s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-drag:none;}
+.lb.active img{transform:none;}
+.lb-cap{margin-top:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,239,.75);}
+.lb-x{position:absolute;top:max(18px,env(safe-area-inset-top));right:20px;font-size:18px;color:rgba(247,244,239,.85);padding:10px;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-family:'EB Garamond',serif;font-size:34px;color:rgba(247,244,239,.75);padding:14px 12px;}
+.lb-prev{left:2px;} .lb-next{right:2px;}
+@media(hover:none){.lb-nav{display:none;}}
+@media (prefers-reduced-motion:reduce){.lb,.lb img{transition:none}}
 </style>
 </head>
 <body>
@@ -149,8 +161,12 @@ html{scroll-behavior:smooth;}
 </section>
 </main>
 
-<div id="feed" class="feed">
-  <div class="feed-scroll" id="feed-scroll"></div>
+<div id="lb" class="lb" aria-hidden="true">
+  <button class="lb-x" aria-label="close">✕</button>
+  <button class="lb-nav lb-prev" aria-label="previous">‹</button>
+  <img id="lb-img" alt="" draggable="false">
+  <button class="lb-nav lb-next" aria-label="next">›</button>
+  <div class="lb-cap" id="lb-cap"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -182,31 +198,22 @@ function renderGrid(){
 function setF(c){filter=c;menu(false);renderGrid();}
 function menu(){}
 
-const HEART='<svg viewBox="0 0 24 24" fill="#f7f4ef" stroke="none"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2 0 3.6 1.1 4.6 2.6l1 1.4 1-1.4c1-1.5 2.6-2.6 4.6-2.6 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
-const LIKE='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.3-9-8.6C1.600 8.700 3.300 5 6.700 5c1.900 0 3.400 1 4.300 2.400l1 1.300 1-1.300C13.900 6 15.400 5 17.300 5c3.400 0 5.100 3.700 3.700 6.900-2 4.300-9 8.600-9 8.600z"/></svg>';
+let lbList=[],lbIdx=0;
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img');
+function showLb(){const w=lbList[lbIdx];lbImg.src=w.src;lbImg.alt=w.title;document.getElementById('lb-cap').textContent=w.title+' · '+w.category;}
 function openFeed(id){
-  const items=all();feedList=filter==='All'?items:items.filter(i=>i.category===filter);
-  const sc=document.getElementById('feed-scroll');
-  let likes={};try{likes=JSON.parse(localStorage.getItem('archive_likes')||'{}');}catch(e){}
-  sc.innerHTML='<div class="feed-top"><button class="back" onclick="closeFeed()" aria-label="back">←</button><div class="feed-title" id="feed-title">work</div><div style="width:32px"></div></div>'+feedList.map(w=>`<div class="post" id="p-${w.id}">
-    <div class="post-head"><span class="post-name">${esc(w.title)}</span><span class="post-cat">${esc(w.category)}</span></div>
-    <div class="post-img" data-id="${w.id}"><img src="${w.src}" alt="${esc(w.title)}" draggable="false"><div class="heart">${HEART}</div></div>
-    <div class="post-bar"><button class="like ${likes[w.id]?'on':''}" data-id="${w.id}" aria-label="like">${LIKE}</button><span class="post-hint">double tap</span></div></div>`).join('')+'<div class="post-end"></div>';
-  document.getElementById('feed-title').textContent=filter==='All'?'work':filter.toLowerCase();
-  document.getElementById('feed').classList.add('active');document.body.style.overflow='hidden';
-  const t=document.getElementById('p-'+id);if(t)sc.scrollTop=t.offsetTop-1;
-  sc.querySelectorAll('.post-img').forEach(el=>{let last=0;el.addEventListener('click',()=>{const n=Date.now();if(n-last<320){like(el.dataset.id,true);}last=n;});});
-  sc.querySelectorAll('.like').forEach(b=>b.addEventListener('click',()=>like(b.dataset.id,false)));
+  const items=all();lbList=filter==='All'?items:items.filter(i=>i.category===filter);
+  lbIdx=Math.max(0,lbList.findIndex(w=>w.id===id));showLb();
+  lb.classList.add('active');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
-function like(id,fromDouble){
-  let likes={};try{likes=JSON.parse(localStorage.getItem('archive_likes')||'{}');}catch(e){}
-  const post=document.getElementById('p-'+id);const btn=post.querySelector('.like');
-  if(fromDouble){likes[id]=true;const h=post.querySelector('.heart');h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');}
-  else likes[id]=!likes[id];
-  btn.classList.toggle('on',!!likes[id]);try{localStorage.setItem('archive_likes',JSON.stringify(likes));}catch(e){}
-}
-function closeFeed(){document.getElementById('feed').classList.remove('active');document.body.style.overflow='';}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeFeed();menu(false);}});
+function closeFeed(){lb.classList.remove('active');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function lbStep(d){if(!lbList.length)return;lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb();}
+lb.addEventListener('click',e=>{if(e.target.closest('.lb-prev')){lbStep(-1);}else if(e.target.closest('.lb-next')){lbStep(1);}else closeFeed();});
+let lbx=null;
+lb.addEventListener('touchstart',e=>{lbx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',e=>{if(lbx===null)return;const dx=e.changedTouches[0].clientX-lbx;lbx=null;if(Math.abs(dx)>50){lbStep(dx<0?1:-1);e.preventDefault();}});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('active'))return;
+  if(e.key==='Escape')closeFeed();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);});
 
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
 
